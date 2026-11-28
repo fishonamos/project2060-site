@@ -1,1 +1,7 @@
-{ "cleanUrls": true, "trailingSlash": false }
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/blog", "destination": "https://fishonamos.github.io/project2060-blog/" },
+    { "source": "/blog/:path*", "destination": "https://fishonamos.github.io/project2060-blog/:path*" }
+  ]
+}
