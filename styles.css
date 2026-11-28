@@ -52,8 +52,17 @@ h1 { font-size: 34px; line-height: 1.2; letter-spacing: -0.005em; }
 .intro { display: flex; gap: 48px; align-items: center; justify-content: space-between; padding: 48px 0 40px; border-bottom: 1px solid var(--rule); }
 .intro-mark { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; flex-shrink: 0; }
 .intro-mark figcaption { font-size: 12px; color: var(--muted); letter-spacing: .04em; }
-.principles { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--muted); }
-.principles li + li::before { content: "·"; margin-right: 18px; color: var(--rule); }
+/* Timeline: 1960 to 2060, filled to the current year */
+.timeline { margin: 26px 0 0; max-width: 520px; }
+.tl-track { position: relative; height: 2px; background: var(--rule); }
+.timeline { --pct: 66%; }
+.tl-fill { position: absolute; left: 0; top: 0; bottom: 0; width: var(--pct); background: var(--ember); transition: width 1.8s cubic-bezier(.2,.7,.2,1); }
+.tl-fill::after { content: ""; position: absolute; right: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--ember); }
+.timeline.is-start .tl-fill { width: 0; }
+.tl-labels { position: relative; display: flex; justify-content: space-between; margin-top: 10px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+.tl-now { position: absolute; left: var(--pct, 66%); transform: translateX(-50%); color: var(--ember); font-weight: 600; transition: left 1.8s cubic-bezier(.2,.7,.2,1); }
+.timeline.is-start .tl-now { left: 0; }
+.tl-caption { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
 .block { padding: 36px 0 48px; }
 .block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--midnight); padding-bottom: 10px; margin-bottom: 4px; }
 .block-head a { font-size: 14px; text-decoration: none; }
@@ -93,6 +102,7 @@ h1 { font-size: 34px; line-height: 1.2; letter-spacing: -0.005em; }
 .footer-base { border-top: 1px solid var(--rule); padding: 14px 0 24px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 /* Phones */
+@media (prefers-reduced-motion: reduce) { .tl-fill, .tl-now { transition: none; } }
 @media (max-width: 720px) {
   body { font-size: 15.5px; }
   .topbar { font-size: 12px; }
@@ -105,8 +115,7 @@ h1 { font-size: 34px; line-height: 1.2; letter-spacing: -0.005em; }
   .lead { font-size: 15.5px; }
   .intro { padding: 30px 0 28px; gap: 20px; }
   .intro-mark { display: none; }
-  .principles { font-size: 13px; gap: 4px 12px; }
-  .principles li + li::before { margin-right: 12px; }
+  .timeline { margin-top: 22px; }
   .block { padding: 28px 0 36px; }
   .page-head { padding: 28px 0 16px; }
   .post-list li { padding: 18px 0; }
